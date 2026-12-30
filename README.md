@@ -2,9 +2,21 @@
   <br>
   <a href="http://theboring.name"><img src="https://framerusercontent.com/images/RFK4vs0kn8pRMuOO58JeyoemXA.png?scale-down-to=256" alt="Boring Notch" width="150"></a>
   <br>
-  Boring Notch
+  NotSoBoringNotch
   <br>
 </h1>
+
+**NotSoBoringNotch** is an unofficial fork of [Boring Notch](https://github.com/TheBoredTeam/boring.notch) by TheBoredTeam that adds [Pulse](https://github.com/PR-Shredder/pulse-pc) as a music source. The app itself is still called Boring Notch.
+
+### Using Pulse
+
+1. [Build this fork from source](#building-from-source); it has no download of its own yet.
+2. Go to **Settings → Media → Music Source** and pick **Pulse**.
+3. Play a song in Pulse for Mac. It needs a Pulse version that shows its songs in Control Center's Now Playing.
+
+The notch shows the song, artist, cover and progress from Pulse only, and controls play, pause, next, previous and seek. Volume, favorite, shuffle and repeat don't work with Pulse yet.
+
+---
 
 
 <p align="center">
@@ -43,6 +55,9 @@ Say hello to **Boring Notch**, the coolest way to make your MacBook’s notch th
 - [Acknowledgments](#-acknowledgments)-->
 
 ## Installation
+
+> [!IMPORTANT]
+> The downloads below are the original Boring Notch, without Pulse. For Pulse, [build this fork from source](#building-from-source).
 
 **System Requirements:**
 - macOS **14 Sonoma** or later
@@ -147,8 +162,8 @@ brew install --cask TheBoredTeam/boring-notch/boring-notch
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/TheBoredTeam/boring.notch.git
-   cd boring.notch
+   git clone -b pulse-music-source https://github.com/PR-Shredder/boring.notch.git NotSoBoringNotch
+   cd NotSoBoringNotch
    ```
 
 2. **Open the Project in Xcode**:
