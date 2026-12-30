@@ -59,7 +59,7 @@ There's no ready-made download yet, so you build the app yourself on your Mac.
 
 **You need:**
 - **macOS 15.6 or later** (Apple Silicon or Intel)
-- **[Xcode 26 or later](https://apps.apple.com/app/xcode/id497799835)**, opened once so it can finish setting up
+- **[Xcode 26 or later](https://apps.apple.com/app/xcode/id497799835)**, opened once so it can finish setting up. The Command Line Tools alone are not enough
 
 ### 1. Download the code
 
@@ -72,8 +72,10 @@ git clone -b pulse-music-source https://github.com/PR-Shredder/boring.notch.git 
 ### 2. Open it in Xcode
 
 ```bash
-open ~/NotSoBoringNotch/boringNotch.xcodeproj
+open -a Xcode ~/NotSoBoringNotch/boringNotch.xcodeproj
 ```
+
+If it says `Unable to find application named 'Xcode'`, install Xcode from the App Store first.
 
 Wait until Xcode has finished downloading the packages.
 
