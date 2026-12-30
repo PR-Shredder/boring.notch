@@ -36,6 +36,22 @@ struct PlaybackState {
     }
 }
 
+extension PlaybackState {
+    /// What a source that follows only `app` shows after `previous`: this state if it is that app's,
+    /// otherwise the app's last state, paused, because another app has taken over Now Playing.
+    func following(_ app: String, after previous: PlaybackState) -> PlaybackState {
+        guard bundleIdentifier != app else { return self }
+        guard previous.isPlaying else { return previous }
+
+        let now = Date()
+        var paused = previous
+        paused.currentTime += previous.playbackRate * now.timeIntervalSince(previous.lastUpdated)
+        paused.lastUpdated = now
+        paused.isPlaying = false
+        return paused
+    }
+}
+
 extension Sequence where Element == String {
     var normalizedBundleIdentifiers: [String] {
         var seen = Set<String>()

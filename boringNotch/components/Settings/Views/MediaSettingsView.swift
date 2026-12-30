@@ -34,7 +34,7 @@ struct MediaSettingsView: View {
                         Text(controller.localizedResource)
                             .tag(controller)
                             .disabled(
-                                controller == .nowPlaying
+                                controller.usesNowPlaying
                                     && !musicManager.nowPlayingAvailability.isSelectable
                             )
                     }
@@ -178,9 +178,9 @@ struct MediaSettingsView: View {
             VStack(alignment: .leading, spacing: 6) {
                 footerText(message)
 
-                if musicManager.preferredMediaController == .nowPlaying,
+                if musicManager.preferredMediaController.usesNowPlaying,
                    let effectiveController = musicManager.effectiveMediaController,
-                   effectiveController != .nowPlaying {
+                   !effectiveController.usesNowPlaying {
                     if availability.usesTemporaryFallback {
                         footerText(
                             LocalizedStringResource(

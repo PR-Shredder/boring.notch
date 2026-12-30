@@ -21,15 +21,28 @@ final class NowPlayingController: NowPlayingRuntimeControlling {
     )
 
     var playbackStatePublisher: AnyPublisher<PlaybackState, Never> {
-        $playbackState.eraseToAnyPublisher()
+        guard let onlyApp else { return $playbackState.eraseToAnyPublisher() }
+        return $playbackState
+            .scan(PlaybackState(bundleIdentifier: onlyApp)) { $1.following(onlyApp, after: $0) }
+            .eraseToAnyPublisher()
+    }
+
+    /// The one app to show and control, or nil for whichever app is playing.
+    private let onlyApp: String?
+
+    /// MediaRemote sends commands to whichever app is playing, which may not be `onlyApp`.
+    private var canSendCommands: Bool {
+        onlyApp == nil || playbackState.bundleIdentifier == onlyApp
     }
 
     var supportsVolumeControl: Bool {
+        guard onlyApp == nil else { return false }
         let bundleID = playbackState.bundleIdentifier
         return bundleID == MediaAppBundleID.appleMusic || bundleID == MediaAppBundleID.spotify
     }
 
     var supportsFavorite: Bool {
+        guard onlyApp == nil else { return false }
         let bundleID = playbackState.bundleIdentifier
         return bundleID == MediaAppBundleID.appleMusic
     }
@@ -71,7 +84,8 @@ final class NowPlayingController: NowPlayingRuntimeControlling {
     private var streamSession: NowPlayingStreamSession?
 
     // MARK: - Initialization
-    init() throws {
+    init(onlyApp: String? = nil) throws {
+        self.onlyApp = onlyApp
         let resources = try NowPlayingResources.load()
 
         guard
@@ -118,26 +132,32 @@ final class NowPlayingController: NowPlayingRuntimeControlling {
 
     // MARK: - Protocol Implementation
     func play() async {
+        guard canSendCommands else { return }
         MRMediaRemoteSendCommandFunction(0, nil)
     }
 
     func pause() async {
+        guard canSendCommands else { return }
         MRMediaRemoteSendCommandFunction(1, nil)
     }
 
     func togglePlay() async {
+        guard canSendCommands else { return }
         MRMediaRemoteSendCommandFunction(2, nil)
     }
 
     func nextTrack() async {
+        guard canSendCommands else { return }
         MRMediaRemoteSendCommandFunction(4, nil)
     }
 
     func previousTrack() async {
+        guard canSendCommands else { return }
         MRMediaRemoteSendCommandFunction(5, nil)
     }
 
     func seek(to time: Double) async {
+        guard canSendCommands else { return }
         MRMediaRemoteSetElapsedTimeFunction(time)
     }
 
@@ -146,12 +166,15 @@ final class NowPlayingController: NowPlayingRuntimeControlling {
     }
 
     func toggleShuffle() async {
+        // Pulse, the only single-app source, takes no shuffle or repeat commands
+        guard onlyApp == nil else { return }
         // MRMediaRemoteSendCommandFunction(6, nil)
         MRMediaRemoteSetShuffleModeFunction(playbackState.isShuffled ? 1 : 3)
         playbackState.isShuffled.toggle()
     }
 
     func toggleRepeat() async {
+        guard onlyApp == nil else { return }
         // MRMediaRemoteSendCommandFunction(7, nil)
         let newRepeatMode = (playbackState.repeatMode == .off) ? 3 : (playbackState.repeatMode.rawValue - 1)
         playbackState.repeatMode = RepeatMode(rawValue: newRepeatMode) ?? .off
@@ -159,6 +182,7 @@ final class NowPlayingController: NowPlayingRuntimeControlling {
     }
 
     func setVolume(_ level: Double) async {
+        guard onlyApp == nil else { return }
         // MediaRemote framework doesn't provide direct volume control for the active audio session
         // As a workaround, try to control the currently active music app directly
         let clampedLevel = max(0.0, min(1.0, level))
@@ -301,7 +325,7 @@ final class NowPlayingController: NowPlayingRuntimeControlling {
     }
 
     private func fetchFavoriteStateIfSupported() async {
-        guard playbackState.bundleIdentifier == MediaAppBundleID.appleMusic else { return }
+        guard supportsFavorite else { return }
 
         let runningApps = NSRunningApplication.runningApplications(withBundleIdentifier: MediaAppBundleID.appleMusic)
         guard !runningApps.isEmpty else { return }

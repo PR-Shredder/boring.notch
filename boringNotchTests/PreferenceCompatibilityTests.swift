@@ -48,7 +48,8 @@ final class PreferenceCompatibilityTests: XCTestCase {
             ("Now Playing", "nowPlaying", MediaControllerType.nowPlaying),
             ("Apple Music", "appleMusic", .appleMusic),
             ("Spotify", "spotify", .spotify),
-            ("YouTube Music", "youtubeMusic", .youtubeMusic)
+            ("YouTube Music", "youtubeMusic", .youtubeMusic),
+            ("pulse", "pulse", .pulse)
         ])
     }
 

@@ -128,7 +128,7 @@ final class MusicManager: ObservableObject {
         Self.migrateMediaControllerPreferenceIfNeeded()
         preferredMediaController = Defaults[.mediaController]
 
-        if preferredMediaController == .nowPlaying {
+        if preferredMediaController.usesNowPlaying {
             activateFallback()
             ensureNowPlayingAvailabilityChecked()
         } else {
@@ -190,9 +190,9 @@ final class MusicManager: ObservableObject {
         cancelRuntimeRecovery()
         clearNotice()
 
-        if type == .nowPlaying {
+        if type.usesNowPlaying {
             if nowPlayingAvailability == .available {
-                activateControllerIfNeeded(.nowPlaying)
+                activateControllerIfNeeded(type)
             } else {
                 activateFallback()
                 refreshNowPlayingAvailability()
@@ -242,10 +242,10 @@ final class MusicManager: ObservableObject {
 
             if availability == .available {
                 self.clearNotice()
-                if self.preferredMediaController == .nowPlaying {
-                    self.activateControllerIfNeeded(.nowPlaying)
+                if self.preferredMediaController.usesNowPlaying {
+                    self.activateControllerIfNeeded(self.preferredMediaController)
                 }
-            } else if self.preferredMediaController == .nowPlaying,
+            } else if self.preferredMediaController.usesNowPlaying,
                       let failure = availability.failure {
                 let noticeFailure = Defaults[.didChooseMediaController] ? failure : nil
                 self.activateFallback(noticeFailure: noticeFailure)
@@ -318,7 +318,7 @@ final class MusicManager: ObservableObject {
             let controller = try makeController(for: type)
             activateController(controller, type: type)
         } catch {
-            if type == .nowPlaying {
+            if type.usesNowPlaying {
                 let failure = NowPlayingFailure.setup
                 nowPlayingAvailability = .unavailable(failure)
                 let noticeFailure = Defaults[.didChooseMediaController] ? failure : nil
@@ -343,6 +343,8 @@ final class MusicManager: ObservableObject {
             SpotifyController()
         case .youtubeMusic:
             YouTubeMusicController()
+        case .pulse:
+            try NowPlayingController(onlyApp: MediaAppBundleID.pulse)
         }
     }
 
@@ -425,8 +427,8 @@ final class MusicManager: ObservableObject {
 
     private func handleRuntimeFailure(from controller: any NowPlayingRuntimeControlling) {
         guard activeController === controller,
-              effectiveMediaController == .nowPlaying,
-              preferredMediaController == .nowPlaying
+              effectiveMediaController?.usesNowPlaying == true,
+              preferredMediaController.usesNowPlaying
         else {
             return
         }
@@ -450,7 +452,7 @@ final class MusicManager: ObservableObject {
 
             guard let self,
                   !self.isDestroyed,
-                  self.preferredMediaController == .nowPlaying
+                  self.preferredMediaController.usesNowPlaying
             else {
                 return
             }

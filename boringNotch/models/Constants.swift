@@ -223,8 +223,12 @@ enum MediaControllerType: String, CaseIterable, Identifiable, Defaults.Serializa
     case appleMusic
     case spotify
     case youtubeMusic
+    case pulse
 
     var id: String { self.rawValue }
+
+    /// Whether this source reads macOS Now Playing, so it is only usable while that is available.
+    var usesNowPlaying: Bool { self == .nowPlaying || self == .pulse }
 
     init?(rawValue: String) {
         switch rawValue {
@@ -232,6 +236,7 @@ enum MediaControllerType: String, CaseIterable, Identifiable, Defaults.Serializa
         case "appleMusic", "Apple Music": self = .appleMusic
         case "spotify", "Spotify": self = .spotify
         case "youtubeMusic", "YouTube Music": self = .youtubeMusic
+        case "pulse": self = .pulse
         default: return nil
         }
     }
@@ -259,6 +264,8 @@ enum MediaControllerType: String, CaseIterable, Identifiable, Defaults.Serializa
             "Spotify"
         case .youtubeMusic:
             "YouTube Music"
+        case .pulse:
+            "Pulse"
         }
     }
 

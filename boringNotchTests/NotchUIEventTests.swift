@@ -67,6 +67,7 @@ final class MediaAppBundleIDTests: XCTestCase {
             MediaAppBundleID.appleMusic,
             MediaAppBundleID.spotify,
             MediaAppBundleID.youTubeMusic,
+            MediaAppBundleID.pulse,
         ]
         XCTAssertEqual(ids.count, Set(ids).count, "bundle IDs must be unique")
         for id in ids {
@@ -103,6 +104,24 @@ final class PlaybackStateTests: XCTestCase {
         b = a
         b.currentTime += 1
         XCTAssertNotEqual(a, b, "position changes must be visible to == to drive UI updates")
+    }
+
+    func testFollowingOneAppIgnoresOthers() {
+        let idle = PlaybackState(bundleIdentifier: MediaAppBundleID.pulse)
+        var other = PlaybackState(bundleIdentifier: MediaAppBundleID.spotify, isPlaying: true)
+        other.title = "Other"
+        var pulse = PlaybackState(bundleIdentifier: MediaAppBundleID.pulse, isPlaying: true)
+        pulse.title = "Track"
+        pulse.currentTime = 10
+        pulse.lastUpdated = Date().addingTimeInterval(-5)
+
+        XCTAssertEqual(other.following(MediaAppBundleID.pulse, after: idle), idle)
+        XCTAssertEqual(pulse.following(MediaAppBundleID.pulse, after: idle), pulse)
+
+        let paused = other.following(MediaAppBundleID.pulse, after: pulse)
+        XCTAssertEqual(paused.title, "Track")
+        XCTAssertFalse(paused.isPlaying)
+        XCTAssertEqual(paused.currentTime, 15, accuracy: 1)
     }
 }
 
