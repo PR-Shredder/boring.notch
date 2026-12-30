@@ -10,7 +10,7 @@
 
 ### Using Pulse
 
-1. [Build this fork from source](#building-from-source); it has no download of its own yet.
+1. [Install NotSoBoringNotch](#installation).
 2. Go to **Settings → Media → Music Source** and pick **Pulse**.
 3. Play a song in Pulse for Mac. It needs a Pulse version that shows its songs in Control Center's Now Playing.
 
@@ -47,7 +47,6 @@ Say hello to **Boring Notch**, the coolest way to make your MacBook’s notch th
 - [Installation](#installation)
 - [Usage](#usage)
 - [Roadmap](#-roadmap)
-- [Building from Source](#building-from-source)
 - [Contributing](#-contributing)
 - [Join our Discord Server](#join-our-discord-server)
 - [Star History](#star-history)
@@ -56,67 +55,48 @@ Say hello to **Boring Notch**, the coolest way to make your MacBook’s notch th
 
 ## Installation
 
-> [!IMPORTANT]
-> The downloads below are the original Boring Notch, without Pulse. For Pulse, [build this fork from source](#building-from-source).
+There's no ready-made download yet, so you build the app yourself on your Mac.
 
-**System Requirements:**
-- macOS **14 Sonoma** or later
-- Apple Silicon or Intel Mac
+**You need:**
+- **macOS 15.6 or later** (Apple Silicon or Intel)
+- **[Xcode 26 or later](https://apps.apple.com/app/xcode/id497799835)**, opened once so it can finish setting up
 
----
+### 1. Download the code
 
-### Option 1: Download and Install Manually
-
-<a href="https://github.com/TheBoredTeam/boring.notch/releases/latest/download/Boring%20Notch.dmg" target="_self"><img width="200" src="https://github.com/user-attachments/assets/e3179be1-8416-4b8a-b417-743e1ecc67d6" alt="Download for macOS" /></a>
-
-1. Open the downloaded `Boring Notch.dmg` file.
-2. Drag **Boring Notch** onto the **Applications** folder in the installer window.
-3. Wait for the copy to finish.
-4. Eject the Boring Notch disk image in Finder.
-5. Open **Boring Notch** from your **Applications** folder.
-
-The installed app stays available after you eject the disk image. Opening the app inside the installer does not install it.
-
-> [!IMPORTANT]
-> Release builds are not notarized with Apple (macOS will warn you that Boring Notch is from an unidentified developer on first launch). This is expected behavior.
->
-> You'll need to bypass this before the app will open. You only need to do this once. Use one of the methods below.
-
----
-
-#### Recommended: Terminal (Always Works)
-
-This is the quickest and easiest method. It only requires a single command and works consistently for all users. System Settings can sometimes fail and won't work for non-admin users.
-
-After moving Boring Notch to your Applications folder, run:
+Open **Terminal** and run:
 
 ```bash
-xattr -dr com.apple.quarantine "/Applications/Boring Notch.app"
+git clone -b pulse-music-source https://github.com/PR-Shredder/boring.notch.git ~/NotSoBoringNotch
 ```
 
-Then open the app normally.
-
----
-
-#### Alternative: System Settings
-
-> [!NOTE]
-> This method doesn't work for all users. If this doesn't work, use the Terminal method above.
-
-1. Try to open the app — you'll see a security warning.
-2. Click **OK** to dismiss it.
-3. Open **System Settings** > **Privacy & Security**.
-4. Scroll to the bottom and click **Open Anyway** next to the Boring Notch warning.
-5. Confirm if prompted.
-
----
-
-### Option 2: Install via Homebrew
-
-You can also install using [Homebrew](https://brew.sh). The Homebrew installation automatically bypasses the macOS security warning described above.
+### 2. Open it in Xcode
 
 ```bash
-brew install --cask TheBoredTeam/boring-notch/boring-notch
+open ~/NotSoBoringNotch/boringNotch.xcodeproj
+```
+
+Wait until Xcode has finished downloading the packages.
+
+### 3. Build and run
+
+1. Quit the original Boring Notch if it's running.
+2. Press `Cmd + R` in Xcode. The first build takes a while.
+3. If Xcode complains about signing, select the project, open **Signing & Capabilities** and choose your own Apple account as the **Team** for each target that shows an error.
+
+### 4. Put it in Applications
+
+1. In Xcode, choose **Product → Show Build Folder in Finder**.
+2. Open **Products → Debug**.
+3. Quit the running app, then drag **Boring Notch** onto your **Applications** folder. If you have the original there, this replaces it.
+
+Now you can open it without Xcode.
+
+### Updating
+
+Don't use the update button inside the app: it may install the original Boring Notch, without Pulse. Get the newest code instead, then repeat steps 2 to 4:
+
+```bash
+git -C ~/NotSoBoringNotch pull
 ```
 
 ## Usage
@@ -150,29 +130,6 @@ brew install --cask TheBoredTeam/boring-notch/boring-notch
 <!-- ## 🧩 Extensions
 > [!NOTE]
 > We’re hard at work on some awesome extensions! Stay tuned, and we’ll keep you updated as soon as they’re released. -->
-
-## Building from Source
-
-### Prerequisites
-
-- **macOS 15.6 or later**
-- **Xcode 26 or later**
-
-### Installation
-
-1. **Clone the Repository**:
-   ```bash
-   git clone -b pulse-music-source https://github.com/PR-Shredder/boring.notch.git NotSoBoringNotch
-   cd NotSoBoringNotch
-   ```
-
-2. **Open the Project in Xcode**:
-   ```bash
-   open boringNotch.xcodeproj
-   ```
-
-3. **Build and Run**:
-    - Click the "Run" button or press `Cmd + R`. Watch the magic unfold!
 
 ## 🤝 Contributing
 
