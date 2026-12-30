@@ -55,13 +55,29 @@ Say hello to **Boring Notch**, the coolest way to make your MacBook’s notch th
 
 ## Installation
 
-There's no ready-made download yet, so you build the app yourself on your Mac.
+### Download (easiest)
+
+Needs macOS 14 Sonoma or later, on Apple Silicon or Intel.
+
+1. Download **[NotSoBoringNotch.dmg](https://github.com/PR-Shredder/boring.notch/releases/download/pulse-1/NotSoBoringNotch.dmg)** and open it.
+2. Quit Boring Notch if it's running, then drag **Boring Notch** onto **Applications**. If you have the original there, this replaces it.
+3. Apple hasn't checked this app, so macOS blocks it the first time. Allow it by running this in **Terminal**:
+
+   ```bash
+   xattr -dr com.apple.quarantine "/Applications/Boring Notch.app"
+   ```
+
+4. Open **Boring Notch** from Applications.
+
+Don't use the update button inside the app: it may install the original Boring Notch, without Pulse. Get new versions from the [releases page](https://github.com/PR-Shredder/boring.notch/releases).
+
+### Build it yourself
 
 **You need:**
 - **macOS 15.6 or later** (Apple Silicon or Intel)
 - **[Xcode 26 or later](https://apps.apple.com/app/xcode/id497799835)**, opened once so it can finish setting up. The Command Line Tools alone are not enough
 
-### 1. Download the code
+#### 1. Download the code
 
 Open **Terminal** and run:
 
@@ -69,7 +85,7 @@ Open **Terminal** and run:
 git clone -b pulse-music-source https://github.com/PR-Shredder/boring.notch.git ~/NotSoBoringNotch
 ```
 
-### 2. Open it in Xcode
+#### 2. Open it in Xcode
 
 ```bash
 open -a Xcode ~/NotSoBoringNotch/boringNotch.xcodeproj
@@ -79,13 +95,13 @@ If it says `Unable to find application named 'Xcode'`, install Xcode from the Ap
 
 Wait until Xcode has finished downloading the packages.
 
-### 3. Build and run
+#### 3. Build and run
 
 1. Quit the original Boring Notch if it's running.
 2. Press `Cmd + R` in Xcode. The first build takes a while.
 3. If Xcode complains about signing, select the project, open **Signing & Capabilities** and choose your own Apple account as the **Team** for each target that shows an error.
 
-### 4. Put it in Applications
+#### 4. Put it in Applications
 
 1. In Xcode, choose **Product → Show Build Folder in Finder**.
 2. Open **Products → Debug**.
@@ -93,9 +109,9 @@ Wait until Xcode has finished downloading the packages.
 
 Now you can open it without Xcode.
 
-### Updating
+#### Updating your own build
 
-Don't use the update button inside the app: it may install the original Boring Notch, without Pulse. Get the newest code instead, then repeat steps 2 to 4:
+Get the newest code, then repeat steps 2 to 4:
 
 ```bash
 git -C ~/NotSoBoringNotch pull
