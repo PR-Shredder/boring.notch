@@ -9,7 +9,7 @@ xcodebuild build -project boringNotch.xcodeproj -scheme boringNotch -configurati
   -destination "generic/platform=macOS" -derivedDataPath build/xcode \
   -skipPackagePluginValidation -skipMacroValidation \
   ONLY_ACTIVE_ARCH=NO ENABLE_HARDENED_RUNTIME=NO \
-  CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- "CODE_SIGN_IDENTITY[sdk=macosx*]=-" DEVELOPMENT_TEAM=
+  CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM=
 
 app="build/xcode/Build/Products/Release/Boring Notch.app"
 codesign --verify --deep --strict "$app"
