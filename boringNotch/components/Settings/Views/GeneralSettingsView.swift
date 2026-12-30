@@ -6,7 +6,6 @@
 //
 
 import Defaults
-import LaunchAtLogin
 import SwiftUI
 
 struct GeneralSettings: View {
@@ -30,9 +29,7 @@ struct GeneralSettings: View {
                     Text("Show menu bar icon")
                 }
                 .tint(.effectiveAccent)
-                LaunchAtLogin.Toggle {
-                    Text("Launch at login")
-                }
+                LaunchAtLoginToggle()
                 Picker("Language", selection: $appLanguage) {
                     ForEach(AppLanguage.allCases) { language in
                         Text(language.displayName).tag(language)
